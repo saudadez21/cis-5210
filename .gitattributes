@@ -1,0 +1,31 @@
+# Enable automatic end-of-line normalization
+* text=auto
+
+# === Source files with Unix-style line endings ===
+*.py     text eol=lf diff=python
+*.json   text eol=lf
+*.md     text eol=lf
+*.txt    text eol=lf
+*.sh     text eol=lf
+*.yml    text eol=lf
+*.yaml   text eol=lf
+
+# === Python-specific extensions (like Cython) ===
+*.pyi    text diff=python
+*.pyx    text diff=python
+*.pyz    text diff=python
+*.pyw    text diff=python
+*.py3    text diff=python
+*.pxd    text diff=python
+
+# === Jupyter Notebooks ===
+*.ipynb  text eol=lf
+
+# === Binary files ===
+*.pyc    binary export-ignore
+*.pyo    binary export-ignore
+*.pyd    binary
+*.pkl    binary
+*.pickle binary
+*.p      binary
+*.db     binary
