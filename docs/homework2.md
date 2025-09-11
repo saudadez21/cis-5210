@@ -141,15 +141,15 @@ In this section, you will investigate the behavior of Lights Out puzzles of vari
    ```bash
    >>> p = create_puzzle(2, 2)
    >>> for move, new_p in p.successors():
-   ... print(move, new_p.get_board())
+   ...     print(move, new_p.get_board())
    ...
    (0, 0) [[True, True], [True, False]]
    (0, 1) [[True, True], [False, True]]
    (1, 0) [[True, False], [True, True]]
    (1, 1) [[False, True], [True, True]]
    >>> for i in range(2, 6):
-   ... p = create_puzzle(i, i + 1)
-   ... print(len(list(p.successors())))
+   ...     p = create_puzzle(i, i + 1)
+   ...     print(len(list(p.successors())))
    ...
    6
    12
@@ -163,8 +163,8 @@ In this section, you will investigate the behavior of Lights Out puzzles of vari
    ```bash
    >>> p = create_puzzle(2, 3)
    >>> for row in range(2):
-   ... for col in range(3):
-   ... p.perform_move(row, col)
+   ...     for col in range(3):
+   ...         p.perform_move(row, col)
    ...
    >>> p.find_solution()
    [(0, 0), (0, 2)]
@@ -223,7 +223,7 @@ The starting configuration of this puzzle is a row of $\ell$ cells, with disks l
 
 ## 5. Using the GUI to test out your implementations:
 
-Once you’ve filled in the functions for any of the problems (N-Queens, Lights Out &  Linear Disk Movement), you can test out your implementation using the `homework2_gui.py` file provided. Simply run the script using python `homework2_gui.py`.
+Once you’ve filled in the functions for any of the problems (N-Queens, Lights Out &  Linear Disk Movement), you can test out your implementation using the `homework2_gui.py` file provided. From `homeworks/homework2/`, run `python homework2_gui.py`.
 
 Please watch the demo before trying the GUI
 

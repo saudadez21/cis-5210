@@ -43,3 +43,15 @@ python -m pytest tests/test_hw2.py
 
 After completing all the assignments, run `python -m pytest` to check
 HW1-HW2 together.
+
+## Run the demos
+
+The GUIs need a Python installation with Tkinter. Run `python -m tkinter` to
+check for it. Enter the assignment folder and run its script with the
+arguments in the [handout](docs/README.md). For example, to open the HW2 GUI
+from the repository root, run
+
+```sh
+cd homeworks/homework2
+python homework2_gui.py
+```

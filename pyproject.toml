@@ -38,6 +38,7 @@ mypy_path = ["typings"]
 files = [
     "tests",
     "homeworks/__init__.py",
+    "homeworks/homework[23]/*_gui.py",
 ]
 
 [[tool.mypy.overrides]]
