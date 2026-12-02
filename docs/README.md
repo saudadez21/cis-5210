@@ -12,5 +12,6 @@ Use your section's handout for exact requirements.
 | HW4 | [Adversarial Games](https://artificial-intelligence-class.org/homeworks/adversarial-search/adversarial-search.html) | [Handout](homework4.md) · [Starter](../homeworks/homework4/homework4.py) |
 | HW5 | [Sudoku and Games](https://artificial-intelligence-class.org/homeworks/sudoku/sudoku.html) | [Handout](homework5.md) · [Starter](../homeworks/homework5/homework5.py) |
 | HW6 | [Markov Decision Processes](https://artificial-intelligence-class.org/homeworks/markov-decision-processes/markov-decision-processes.html) | [Handout](homework6.md) · [Starter](../homeworks/homework6/agents.py) |
+| HW7 | [Reinforcement Learning](https://artificial-intelligence-class.org/homeworks/reinforcement-learning/reinforcement-learning.html) | [Handout](homework7.md) · [Starter](../homeworks/homework7/agents.py) |
 
 See the [root README](../README.md) for running tests and demos.

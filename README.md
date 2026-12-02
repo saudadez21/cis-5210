@@ -1,6 +1,6 @@
 # CIS 5210 · Artificial Intelligence
 
-Fall 2025 homework handouts and local tests for HW1-HW6.
+Fall 2025 homework handouts and local tests for HW1-HW7.
 
 [Browse the assignment index](docs/README.md)
 
@@ -42,16 +42,16 @@ python -m pytest tests/test_hw4.py
 ```
 
 After completing all the assignments, run `python -m pytest` to check
-HW1-HW6 together.
+HW1-HW7 together.
 
 ## Run the demos
 
 The GUIs need a Python installation with Tkinter. Run `python -m tkinter` to
 check for it. Enter the assignment folder and run its script with the
-arguments in the [handout](docs/README.md). For example, to open the HW2 GUI
+arguments in the [handout](docs/README.md). For example, to open HW7 Gridworld
 from the repository root, run
 
 ```sh
-cd homeworks/homework2
-python homework2_gui.py
+cd homeworks/homework7
+python gridworld.py book
 ```
