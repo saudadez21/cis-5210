@@ -13,5 +13,6 @@ Use your section's handout for exact requirements.
 | HW5 | [Sudoku and Games](https://artificial-intelligence-class.org/homeworks/sudoku/sudoku.html) | [Handout](homework5.md) · [Starter](../homeworks/homework5/homework5.py) |
 | HW6 | [Markov Decision Processes](https://artificial-intelligence-class.org/homeworks/markov-decision-processes/markov-decision-processes.html) | [Handout](homework6.md) · [Starter](../homeworks/homework6/agents.py) |
 | HW7 | [Reinforcement Learning](https://artificial-intelligence-class.org/homeworks/reinforcement-learning/reinforcement-learning.html) | [Handout](homework7.md) · [Starter](../homeworks/homework7/agents.py) |
+| HW8 | [Language Models](https://artificial-intelligence-class.org/homeworks/language-models/language-models.html) | [Handout](homework8.md) · [Starter](../homeworks/homework8/homework8.py) |
 
 See the [root README](../README.md) for running tests and demos.
