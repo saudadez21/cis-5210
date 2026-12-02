@@ -1,6 +1,6 @@
 # CIS 5210 · Artificial Intelligence
 
-Fall 2025 homework handouts and local tests for HW1-HW3.
+Fall 2025 homework handouts and local tests for HW1-HW4.
 
 [Browse the assignment index](docs/README.md)
 
@@ -38,11 +38,11 @@ repository root, pass the test file for the assignment you're working on
 to pytest.
 
 ```sh
-python -m pytest tests/test_hw2.py
+python -m pytest tests/test_hw4.py
 ```
 
 After completing all the assignments, run `python -m pytest` to check
-HW1-HW3 together.
+HW1-HW4 together.
 
 ## Run the demos
 
