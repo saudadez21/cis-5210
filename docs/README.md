@@ -1,3 +1,12 @@
-# docs/
+# Assignment index
 
-This folder stores the **original homework PDFs** distributed by the instructor.
+The homework sequence follows the Fall 2025 assignments. The topic links point to
+the course's public archive, which may use older instructions and filenames.
+Use your section's handout for exact requirements.
+
+| Activity | Topic | Materials |
+| --- | --- | --- |
+| HW1 | [Python Skills](https://artificial-intelligence-class.org/homeworks/python-skills/python-skills.html) | [Handout](homework1.md) · [Starter](../homeworks/homework1/homework1.py) |
+| HW2 | [Uninformed Search](https://artificial-intelligence-class.org/homeworks/uninformed-search/uninformed-search.html) | [Handout](homework2.md) · [Starter](../homeworks/homework2/homework2.py) |
+
+See the [root README](../README.md) for running tests.

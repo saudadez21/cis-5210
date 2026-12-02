@@ -1,73 +1,45 @@
-# CIS 5210 Artificial Intelligence (2025 Fall)
+# CIS 5210 · Artificial Intelligence
 
-Instructor: Dr. Chris Callison-Burch
+Fall 2025 homework handouts and local tests for HW1-HW2.
 
-## Course Description
+[Browse the assignment index](docs/README.md)
 
-This course investigates algorithms to implement resource-limited knowledge-based agents which sense and act in the world. Topics include, search, machine learning, probabilistic reasoning, natural language processing, knowledge representation and logic. After a brief introduction to the language, programming assignments wil l be in Python.
+## Set up a local environment
 
----
+Run the commands from the repository root with Python 3.12 or newer. To create
+the environment with [uv](https://docs.astral.sh/uv/pip/environments/):
 
-## Quick start
-
-> **Install dependencies first**
->
-> (Recommended inside a virtual environment or using [Conda](https://www.anaconda.com/download/success))
-
-```bash
-pip install -r requirements.txt
+```sh
+uv venv --python 3.12
+uv pip install --python .venv -r requirements.txt
 ```
 
----
+To use standard-library `venv`, run `python -m venv .venv` with an installed
+Python 3.12 or newer (`python3` on systems where that is its command name).
+Activate it as shown below, then run `python -m pip install -r requirements.txt`.
 
-## `main.py` usage
+Activate the environment in each terminal before running the examples.
 
-```bash
-# get usage
-python main.py -h
+| Shell | Command |
+| --- | --- |
+| Windows PowerShell | `.\.venv\Scripts\Activate.ps1` |
+| macOS/Linux (bash or zsh) | `source .venv/bin/activate` |
 
-# run every registered test once
-python main.py --all
+For HW1's part-of-speech tests, install the NLTK data into the local environment.
 
-# run a subset by keys
-python main.py hw1
-python main.py hw2
-python main.py hw1 hw2
+```sh
+python -m nltk.downloader -d .venv/nltk_data stopwords punkt_tab averaged_perceptron_tagger_eng
 ```
 
-**Exit codes**
+## Run the tests
 
-* `0`: all selected tests ran and passed
-* `1`: any failure occurred **or** a requested key had no tests
+Complete the starter in its [assignment folder](homeworks/). From the
+repository root, pass the test file for the assignment you're working on
+to pytest.
 
----
-
-## Code Style
-
-Your code should follow the proper Python style guidelines set forth in PEP 8, which was written in part by the creator of Python. Our autograders will automatically scan your submission for style errors using the pycodestyle library on default settings. If your submission contains any style errors, the autograder will show you some of them and you will not receive these 5 points. You can use pycodestyle or any other tool you like to make sure that your submission conforms to PEP 8 guidelines.
-
-```bash
-pycodestyle --show-source --show-pep8 ./homeworks/homework1.py
+```sh
+python -m pytest tests/test_hw2.py
 ```
 
----
-
-## Directory layout
-
-```bash
-.
-├─ docs/                  # Homework description
-│  ├─ README.md
-│  ├─ homework1.md
-│  └─ homework2.md
-├─ homeworks/             # Provided Python files
-│  ├─ README.md
-│  ├─ __init__.py
-│  ├─ homework1.py
-│  └─ homework2.py
-├─ tests/                 # Test modules
-│  ├─ __init__.py
-│  ├─ test_hw1.py
-│  └─ test_hw2.py
-└─ main.py                # CLI entrypoint
-```
+After completing all the assignments, run `python -m pytest` to check
+HW1-HW2 together.

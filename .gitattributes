@@ -29,3 +29,14 @@
 *.pickle binary
 *.p      binary
 *.db     binary
+
+# Keep instructor-provided Canvas files byte-for-byte.
+homeworks/homework[34589]/homework[34589].py -text !eol whitespace=cr-at-eol,-blank-at-eol
+homeworks/homework[67]/agents.py -text !eol whitespace=cr-at-eol,-blank-at-eol
+homeworks/homework[45]/homework[45]_*_gui.py -text !eol whitespace=cr-at-eol,-blank-at-eol
+homeworks/homework[67]/gridworld.py -text !eol whitespace=cr-at-eol,-blank-at-eol
+homeworks/homework7/pacman.py -text !eol whitespace=cr-at-eol,-blank-at-eol
+homeworks/homework8/frankenstein.txt -text !eol whitespace=cr-at-eol,-blank-at-eof
+homeworks/homework9/homework9_data.py -text !eol whitespace=cr-at-eol,-blank-at-eof
+homeworks/homework9/plot[12].py -text !eol
+homeworks/logical_agents/*.py -text !eol whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof

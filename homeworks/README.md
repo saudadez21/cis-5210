@@ -1,16 +1,9 @@
-# homeworks/
+# Starter code
 
-This folder contains the **instructor-provided Python files** for each homework. Tests in `../tests/` import from here.
+| Activity | File to complete |
+| --- | --- |
+| HW1-HW2 | `homeworks/homeworkN/homeworkN.py` |
 
-## Naming convention
-
-```
-homework{ID}.py
-```
-
-Where `{ID}` is the index of homework, examples:
-
-```
-homework1.py
-homework2.py
-```
+Each assignment folder contains its starter and any bundled demos or data.
+See the [assignment index](../docs/README.md) for the handouts and the
+[root README](../README.md#run-the-tests) for the test commands.

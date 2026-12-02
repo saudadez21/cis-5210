@@ -1,9 +1,22 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
 [tool.black]
-line-length = 88
+line-length = 79
 target-version = ["py312"]
 
 [tool.ruff]
-line-length = 88
+extend-exclude = [
+    "homeworks/homework[34589]/homework[34589].py",
+    "homeworks/homework[45]/homework[45]_*_gui.py",
+    "homeworks/homework[67]/agents.py",
+    "homeworks/homework[67]/gridworld.py",
+    "homeworks/homework7/pacman.py",
+    "homeworks/homework9/homework9_data.py",
+    "homeworks/homework9/plot[12].py",
+    "homeworks/logical_agents/*.py",
+]
+line-length = 79
 target-version = "py312"
 
 [tool.ruff.lint]
@@ -19,15 +32,14 @@ select = [
 
 [tool.mypy]
 python_version = "3.12"
-ignore_missing_imports = true
 strict = true
-mypy_path = "./typings"
-files = ["tests", "main.py"]
+ignore_missing_imports = true
+mypy_path = ["typings"]
+files = [
+    "tests",
+    "homeworks/__init__.py",
+]
 
 [[tool.mypy.overrides]]
-module = ["homeworks.*"]
-ignore_errors = true
-
-[[tool.mypy.overrides]]
-module = ["tests.*"]
+module = ["tests.*", "homeworks.homework2.*", "homeworks.homework3.*"]
 disallow_untyped_calls = false

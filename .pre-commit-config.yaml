@@ -1,3 +1,10 @@
+exclude: >-
+  (?x)^homeworks/(homework[34589]/homework[34589]\.py|
+  homework[45]/homework[45]_[^/]+_gui\.py|
+  homework[67]/(agents|gridworld)\.py|homework7/pacman\.py|
+  homework8/frankenstein\.txt|homework9/(homework9_data|plot[12])\.py|
+  logical_agents/[^/]+\.py)$
+
 repos:
   - repo: https://github.com/psf/black
     rev: 23.12.1
@@ -22,7 +29,14 @@ repos:
     rev: v1.15.0
     hooks:
       - id: mypy
-        args: ["--install-types", "--non-interactive", "--ignore-missing-imports"]
+        additional_dependencies: [pytest]
+        args:
+          - --config-file=pyproject.toml
+          - --install-types
+          - --non-interactive
+          - --namespace-packages
+          - --explicit-package-bases
+        pass_filenames: false
 
   - repo: https://github.com/commitizen-tools/commitizen
     rev: v4.6.3

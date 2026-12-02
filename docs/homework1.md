@@ -509,3 +509,9 @@ Here is a test case:
 >>> POS_tag(sentence)
 [('force', 'NN'), ('always', 'RB')]
 ```
+
+## 7. Feedback [3 points]
+
+1. Approximately how long did you spend on this assignment? Please enter your hours spent as a string.
+2. Which aspects of this assignment did you find most challenging? Were there any significant stumbling blocks?
+3. Which aspects of this assignment did you like? Is there anything you would have changed?

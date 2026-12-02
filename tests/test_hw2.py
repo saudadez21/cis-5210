@@ -1,55 +1,17 @@
-#!/usr/bin/env python3
-
-# ruff: noqa: I001
-# fmt: off
-from homeworks.homework2 import (
-    # Section 1
-    num_placements_all,
-    num_placements_one_per_row,
-    n_queens_valid,
-    n_queens_solutions,
-    # Section 2
-    LightsOutPuzzle,
-    create_puzzle,
-    # Section 3
-    solve_identical_disks,
-    solve_distinct_disks,
-)
-# fmt: on
-from collections.abc import Callable, Iterable
-from typing import Any
-
-from .register import register_testcase
-from .ui import print_error, print_fail, print_pass
-
 import random
 
-HOMEWORK_KEY = "hw2"
+import pytest
 
-
-# ---------- helpers ----------
-
-
-def run_cases(
-    func: Callable[[Any], Any],
-    cases: Iterable[tuple[Any, Any, Any]],
-) -> bool:
-    """
-    Run equality cases.
-    """
-    ok = True
-    for name, arg, expected in cases:
-        try:
-            got = func(arg)
-            if got == expected:
-                print_pass(name)
-            else:
-                ok = False
-                print_fail(name, expected, got)
-        except Exception as e:
-            ok = False
-            print_error(name, e)
-    return ok
+from homeworks.homework2.homework2 import (
+    LightsOutPuzzle,
+    create_puzzle,
+    n_queens_solutions,
+    n_queens_valid,
+    num_placements_all,
+    num_placements_one_per_row,
+    solve_distinct_disks,
+    solve_identical_disks,
+)
 
 
 def _board_to_tuple(board: list[list[bool]]) -> tuple[tuple[bool, ...], ...]:
@@ -101,7 +63,9 @@ def _simulate_identical(
 def _simulate_distinct(
     length: int, n: int, moves: list[tuple[int, int]]
 ) -> tuple[list[int | None], bool]:
-    """Return (state, moves_valid); state holds disk ids (1..n) or None for empty."""
+    """
+    Return (state, moves_valid); state holds disk ids (1..n) or None for empty.
+    """
     cells: list[int | None] = [i + 1 if i < n else None for i in range(length)]
     valid = True
     for a, b in moves:
@@ -129,482 +93,197 @@ def _simulate_distinct(
     return cells, valid
 
 
-# ----------------------------
-# Section 1 - N-Queens
-# ----------------------------
+# N-queens
 
 
-@register_testcase(
-    hw_keys=[HOMEWORK_KEY],
-    test_idx="1.1.a",
-    test_name="num_placements_all",
+@pytest.mark.parametrize(
+    ("n", "expected"), [(1, 1), (2, 6), (3, 84), (4, 1820)]
 )
-def question_1_1_a() -> bool:
-    cases: list[tuple[str, Any, Any]] = [
-        ("n=1", 1, 1),
-        ("n=2", 2, 6),
-        ("n=3", 3, 84),
-        ("n=4", 4, 1820),
-    ]
-    return run_cases(num_placements_all, cases)
+def test_num_placements_all(n: int, expected: int) -> None:
+    assert num_placements_all(n) == expected
 
 
-@register_testcase(
-    hw_keys=[HOMEWORK_KEY],
-    test_idx="1.1.b",
-    test_name="num_placements_one_per_row",
+@pytest.mark.parametrize(
+    ("n", "expected"), [(1, 1), (2, 4), (3, 27), (4, 256)]
 )
-def question_1_1_b() -> bool:
-    cases: list[tuple[str, Any, Any]] = [
-        ("n=1", 1, 1),
-        ("n=2", 2, 4),
-        ("n=3", 3, 27),
-        ("n=4", 4, 256),
-    ]
-    return run_cases(num_placements_one_per_row, cases)
+def test_num_placements_one_per_row(n: int, expected: int) -> None:
+    assert num_placements_one_per_row(n) == expected
 
 
-@register_testcase(
-    hw_keys=[HOMEWORK_KEY],
-    test_idx="1.2",
-    test_name="n_queens_valid",
+@pytest.mark.parametrize(
+    ("board", "expected"),
+    [([0, 0], False), ([0, 2], True), ([0, 1], False), ([0, 3, 1], True)],
 )
-def question_1_2() -> bool:
-    cases: list[tuple[str, Any, Any]] = [
-        ("example 1", [0, 0], False),
-        ("example 2", [0, 2], True),
-        ("example 3", [0, 1], False),
-        ("example 4", [0, 3, 1], True),
-    ]
-    return run_cases(n_queens_valid, cases)
+def test_n_queens_valid(board: list[int], expected: bool) -> None:
+    assert n_queens_valid(board) == expected
 
 
-@register_testcase(
-    hw_keys=[HOMEWORK_KEY],
-    test_idx="1.3",
-    test_name="n_queens_solutions",
-)
-def question_1_3() -> bool:
-    ok = True
-    expected6 = {
+def test_six_queens_solutions() -> None:
+    assert {tuple(board) for board in n_queens_solutions(6)} == {
         (1, 3, 5, 0, 2, 4),
         (2, 5, 1, 4, 0, 3),
         (3, 0, 4, 1, 5, 2),
         (4, 2, 0, 5, 3, 1),
     }
-    try:
-        sols6 = n_queens_solutions(6)
-        got6 = {tuple(s) for s in sols6}
-        if got6 == expected6:
-            print_pass("n=6 exact solutions")
-        else:
-            ok = False
-            print_fail("n=6 exact solutions", expected6, got6)
-    except Exception as e:
-        ok = False
-        print_error("n=6 exact solutions", e)
-
-    try:
-        count8 = len(n_queens_solutions(8))
-        if count8 == 92:
-            print_pass("n=8 count")
-        else:
-            ok = False
-            print_fail("n=8 count", 92, count8)
-    except Exception as e:
-        ok = False
-        print_error("n=8 count", e)
-
-    return ok
 
 
-# ----------------------------
-# Section 2 - Lights Out
-# ----------------------------
+def test_eight_queens_solution_count() -> None:
+    assert len(n_queens_solutions(8)) == 92
 
 
-@register_testcase(
-    hw_keys=[HOMEWORK_KEY],
-    test_idx="2.1",
-    test_name="LightsOut __init__ and get_board",
+# Lights Out
+
+
+@pytest.mark.parametrize(
+    "board",
+    [
+        [[True, False], [False, True]],
+        [[True, True], [True, True]],
+    ],
+    ids=["mixed", "all-on"],
 )
-def question_2_1() -> bool:
-    ok = True
-    try:
-        b = [[True, False], [False, True]]
-        p = LightsOutPuzzle(b)
-        if p.get_board() == b:
-            print_pass("init/get_board example 1")
-        else:
-            ok = False
-            print_fail("init/get_board example 1", b, p.get_board())
-    except Exception as e:
-        ok = False
-        print_error("init/get_board example 1", e)
-
-    try:
-        b = [[True, True], [True, True]]
-        p = LightsOutPuzzle(b)
-        if p.get_board() == b:
-            print_pass("init/get_board example 2")
-        else:
-            ok = False
-            print_fail("init/get_board example 2", b, p.get_board())
-    except Exception as e:
-        ok = False
-        print_error("init/get_board example 2", e)
-
-    return ok
+def test_get_board(board: list[list[bool]]) -> None:
+    assert LightsOutPuzzle(board).get_board() == board
 
 
-@register_testcase(
-    hw_keys=[HOMEWORK_KEY],
-    test_idx="2.2",
-    test_name="create_puzzle",
+@pytest.mark.parametrize(("rows", "cols"), [(2, 2), (2, 3)])
+def test_create_puzzle(rows: int, cols: int) -> None:
+    assert create_puzzle(rows, cols).get_board() == [[False] * cols] * rows
+
+
+@pytest.mark.parametrize(
+    ("row", "col", "expected"),
+    [
+        (
+            1,
+            1,
+            [[False, True, False], [True, True, True], [False, True, False]],
+        ),
+        (
+            0,
+            0,
+            [[True, True, False], [True, False, False], [False, False, False]],
+        ),
+    ],
+    ids=["center", "top-left"],
 )
-def question_2_2() -> bool:
-    ok = True
-    try:
-        p = create_puzzle(2, 2)
-        expected = [[False, False], [False, False]]
-        if p.get_board() == expected:
-            print_pass("2x2 all off")
-        else:
-            ok = False
-            print_fail("2x2 all off", expected, p.get_board())
-    except Exception as e:
-        ok = False
-        print_error("2x2 all off", e)
-
-    try:
-        p = create_puzzle(2, 3)
-        expected = [[False, False, False], [False, False, False]]
-        if p.get_board() == expected:
-            print_pass("2x3 all off")
-        else:
-            ok = False
-            print_fail("2x3 all off", expected, p.get_board())
-    except Exception as e:
-        ok = False
-        print_error("2x3 all off", e)
-
-    return ok
+def test_perform_move(row: int, col: int, expected: list[list[bool]]) -> None:
+    puzzle = create_puzzle(3, 3)
+    puzzle.perform_move(row, col)
+    assert puzzle.get_board() == expected
 
 
-@register_testcase(
-    hw_keys=[HOMEWORK_KEY],
-    test_idx="2.3",
-    test_name="perform_move",
-)
-def question_2_3() -> bool:
-    ok = True
-    try:
-        p = create_puzzle(3, 3)
-        p.perform_move(1, 1)
-        expected = [
-            [False, True, False],
-            [True, True, True],
-            [False, True, False],
-        ]
-        if p.get_board() == expected:
-            print_pass("perform_move center on 3x3")
-        else:
-            ok = False
-            print_fail("perform_move center on 3x3", expected, p.get_board())
-    except Exception as e:
-        ok = False
-        print_error("perform_move center on 3x3", e)
-
-    try:
-        p = create_puzzle(3, 3)
-        p.perform_move(0, 0)
-        expected = [
-            [True, True, False],
-            [True, False, False],
-            [False, False, False],
-        ]
-        if p.get_board() == expected:
-            print_pass("perform_move top-left on 3x3")
-        else:
-            ok = False
-            print_fail("perform_move top-left on 3x3", expected, p.get_board())
-    except Exception as e:
-        ok = False
-        print_error("perform_move top-left on 3x3", e)
-
-    return ok
-
-
-@register_testcase(
-    hw_keys=[HOMEWORK_KEY],
-    test_idx="2.4",
-    test_name="scramble is solvable (via find_solution)",
-)
-def question_2_4() -> bool:
-    ok = True
+def test_scramble_varies_the_board_and_preserves_solvability() -> None:
+    state = random.getstate()
     try:
         random.seed(521)
-        p = create_puzzle(3, 3)
-        p.scramble()
-        sol = p.find_solution()
-        if sol is None:
-            ok = False
-            print_fail("scramble -> find_solution exists", "non-None", sol)
-        else:
-            solved = _apply_moves_to_puzzle(p, sol).is_solved()
-            if solved:
-                print_pass("scramble -> solution solves")
-            else:
-                ok = False
-                print_fail("scramble -> solution solves", True, solved)
-    except Exception as e:
-        ok = False
-        print_error("scramble -> solution", e)
-    return ok
+        outcomes = set()
+        for _ in range(64):
+            single = create_puzzle(1, 1)
+            single.scramble()
+            outcomes.add(single.get_board()[0][0])
+        assert outcomes == {False, True}, "A lone light can flip or stay off."
+
+        puzzle = create_puzzle(3, 3)
+        puzzle.scramble()
+        moves = puzzle.find_solution()
+        assert moves is not None
+        assert _apply_moves_to_puzzle(puzzle, moves).is_solved()
+    finally:
+        random.setstate(state)
 
 
-@register_testcase(
-    hw_keys=[HOMEWORK_KEY],
-    test_idx="2.5",
-    test_name="is_solved",
+@pytest.mark.parametrize(
+    ("board", "solved"),
+    [
+        ([[True, False], [False, True]], False),
+        ([[False, False], [False, False]], True),
+    ],
+    ids=["lights-on", "all-off"],
 )
-def question_2_5() -> bool:
-    ok = True
-    try:
-        b = [[True, False], [False, True]]
-        p = LightsOutPuzzle(b)
-        if p.is_solved() is False:
-            print_pass("is_solved false")
-        else:
-            ok = False
-            print_fail("is_solved false", False, True)
-    except Exception as e:
-        ok = False
-        print_error("is_solved false", e)
-
-    try:
-        b = [[False, False], [False, False]]
-        p = LightsOutPuzzle(b)
-        if p.is_solved() is True:
-            print_pass("is_solved true")
-        else:
-            ok = False
-            print_fail("is_solved true", True, False)
-    except Exception as e:
-        ok = False
-        print_error("is_solved true", e)
-
-    return ok
+def test_is_solved(board: list[list[bool]], solved: bool) -> None:
+    assert LightsOutPuzzle(board).is_solved() is solved
 
 
-@register_testcase(
-    hw_keys=[HOMEWORK_KEY],
-    test_idx="2.6",
-    test_name="copy makes deep copy",
+def test_copy_is_independent() -> None:
+    puzzle = create_puzzle(3, 3)
+    copied = puzzle.copy()
+    assert puzzle.get_board() == copied.get_board()
+    puzzle.perform_move(1, 1)
+    assert puzzle.get_board() != copied.get_board()
+
+
+def test_successor_boards() -> None:
+    puzzle = create_puzzle(2, 2)
+    actual = {
+        ((row, col), _board_to_tuple(child.get_board()))
+        for (row, col), child in puzzle.successors()
+    }
+    assert actual == {
+        ((0, 0), ((True, True), (True, False))),
+        ((0, 1), ((True, True), (False, True))),
+        ((1, 0), ((True, False), (True, True))),
+        ((1, 1), ((False, True), (True, True))),
+    }
+
+
+@pytest.mark.parametrize(
+    ("rows", "count"), [(2, 6), (3, 12), (4, 20), (5, 30)]
 )
-def question_2_6() -> bool:
-    ok = True
-    try:
-        p = create_puzzle(3, 3)
-        p2 = p.copy()
-        if p.get_board() == p2.get_board():
-            print_pass("copy equal initially")
-        else:
-            ok = False
-            print_fail("copy equal initially", p.get_board(), p2.get_board())
-    except Exception as e:
-        ok = False
-        print_error("copy equal initially", e)
-
-    try:
-        p = create_puzzle(3, 3)
-        p2 = p.copy()
-        p.perform_move(1, 1)
-        if p.get_board() != p2.get_board():
-            print_pass("modifying original does not affect copy")
-        else:
-            ok = False
-            print_fail(
-                "modifying original does not affect copy",
-                "boards differ",
-                "boards equal",
-            )
-    except Exception as e:
-        ok = False
-        print_error("modifying original does not affect copy", e)
-
-    return ok
+def test_successor_count(rows: int, count: int) -> None:
+    puzzle = create_puzzle(rows, rows + 1)
+    assert len(list(puzzle.successors())) == count
 
 
-@register_testcase(
-    hw_keys=[HOMEWORK_KEY],
-    test_idx="2.7",
-    test_name="successors",
+def test_find_shortest_solution() -> None:
+    puzzle = create_puzzle(2, 3)
+    for row in range(2):
+        for col in range(3):
+            puzzle.perform_move(row, col)
+    moves = puzzle.find_solution()
+    assert moves is not None
+    assert _apply_moves_to_puzzle(puzzle, moves).is_solved()
+    assert len(moves) == 2
+
+
+def test_find_solution_for_unsolvable_board() -> None:
+    puzzle = LightsOutPuzzle([[True, False, False], [False, False, False]])
+    assert puzzle.find_solution() is None
+
+
+# Linear disk movement
+
+
+@pytest.mark.parametrize(
+    ("length", "n", "optimal_length", "expected_occupied"),
+    [
+        (4, 2, 2, [2, 3]),
+        (5, 2, 3, [3, 4]),
+        (4, 3, 2, [1, 2, 3]),
+        (5, 3, 4, [2, 3, 4]),
+    ],
 )
-def question_2_7() -> bool:
-    ok = True
-    try:
-        p = create_puzzle(2, 2)
-        succ = list(p.successors())
-        got = {((r, c), _board_to_tuple(np.get_board())) for (r, c), np in succ}
-        expected = {
-            ((0, 0), _board_to_tuple([[True, True], [True, False]])),
-            ((0, 1), _board_to_tuple([[True, True], [False, True]])),
-            ((1, 0), _board_to_tuple([[True, False], [True, True]])),
-            ((1, 1), _board_to_tuple([[False, True], [True, True]])),
-        }
-        if got == expected:
-            print_pass("successors 2x2 exact")
-        else:
-            ok = False
-            print_fail("successors 2x2 exact", expected, got)
-    except Exception as e:
-        ok = False
-        print_error("successors 2x2 exact", e)
-
-    try:
-        for i, expected_count in [(2, 6), (3, 12), (4, 20), (5, 30)]:
-            p = create_puzzle(i, i + 1)
-            count = len(list(p.successors()))
-            name = f"successors count {i}x{i+1}"
-            if count == expected_count:
-                print_pass(name)
-            else:
-                ok = False
-                print_fail(name, expected_count, count)
-    except Exception as e:
-        ok = False
-        print_error("successors count series", e)
-
-    return ok
+def test_solve_identical_disks(
+    length: int, n: int, optimal_length: int, expected_occupied: list[int]
+) -> None:
+    moves = solve_identical_disks(length, n)
+    assert moves is not None
+    occupied, valid = _simulate_identical(length, n, moves)
+    assert valid, moves
+    assert occupied == expected_occupied
+    assert len(moves) == optimal_length
 
 
-@register_testcase(
-    hw_keys=[HOMEWORK_KEY],
-    test_idx="2.8",
-    test_name="find_solution",
+@pytest.mark.parametrize(
+    ("length", "n", "optimal_length"),
+    [(4, 2, 3), (5, 2, 3), (4, 3, 6), (5, 3, 5)],
 )
-def question_2_8() -> bool:
-    ok = True
-    try:
-        p = create_puzzle(2, 3)
-        for r in range(2):
-            for c in range(3):
-                p.perform_move(r, c)
-        sol = p.find_solution()
-        if sol is None:
-            ok = False
-            print_fail("find_solution 2x3 scrambled", "non-None", None)
-        else:
-            q = _apply_moves_to_puzzle(p, sol)
-            solved = q.is_solved()
-            length_ok = len(sol) == 2
-            if solved and length_ok:
-                print_pass("find_solution 2x3 scrambled -> solved optimally")
-            elif solved and not length_ok:
-                ok = False
-                print_fail("find_solution 2x3 scrambled length", 2, len(sol))
-            else:
-                ok = False
-                print_fail("find_solution 2x3 scrambled solves", True, False)
-    except Exception as e:
-        ok = False
-        print_error("find_solution 2x3 scrambled", e)
-
-    try:
-        b = [[False, False, False], [False, False, False]]
-        b[0][0] = True
-        p = LightsOutPuzzle(b)
-        sol = p.find_solution()
-        if sol is None:
-            print_pass("find_solution unsolvable returns None")
-        else:
-            ok = False
-            print_fail("find_solution unsolvable returns None", None, sol)
-    except Exception as e:
-        ok = False
-        print_error("find_solution unsolvable returns None", e)
-
-    return ok
-
-
-# ----------------------------
-# Section 3 - Linear Disk Movement
-# ----------------------------
-
-
-@register_testcase(
-    hw_keys=[HOMEWORK_KEY],
-    test_idx="3.1",
-    test_name="solve_identical_disks",
-)
-def question_3_1() -> bool:
-    ok = True
-    cases = [
-        ("len=4, n=2", 4, 2, 2, [2, 3]),
-        ("len=5, n=2", 5, 2, 3, [3, 4]),
-        ("len=4, n=3", 4, 3, 2, [1, 2, 3]),
-        ("len=5, n=3", 5, 3, 4, [2, 3, 4]),
-    ]
-    for name, length, n, expected_len, expected_occ in cases:
-        try:
-            sol = solve_identical_disks(length, n)
-            if sol is None:
-                print_fail("solve_identical_disks", "non-None", sol)
-                continue
-            occ, valid = _simulate_identical(length, n, sol)
-            length_ok = len(sol) == expected_len
-            goal_ok = occ == expected_occ
-            if valid and goal_ok and length_ok:
-                print_pass(name)
-            else:
-                ok = False
-                expected = {
-                    "valid": True,
-                    "occupied": expected_occ,
-                    "length": expected_len,
-                }
-                got = {"valid": valid, "occupied": occ, "length": len(sol)}
-                print_fail(name, expected, got)
-        except Exception as e:
-            ok = False
-            print_error(name, e)
-    return ok
-
-
-@register_testcase(
-    hw_keys=[HOMEWORK_KEY],
-    test_idx="3.2",
-    test_name="solve_distinct_disks",
-)
-def question_3_2() -> bool:
-    ok = True
-    cases = [
-        ("len=4, n=2", 4, 2, 3),
-        ("len=5, n=2", 5, 2, 3),
-        ("len=4, n=3", 4, 3, 6),
-        ("len=5, n=3", 5, 3, 5),
-    ]
-    for name, length, n, expected_len in cases:
-        try:
-            sol = solve_distinct_disks(length, n)
-            if sol is None:
-                print_fail("solve_distinct_disks", "non-None", sol)
-                continue
-            state, valid = _simulate_distinct(length, n, sol)
-            goal: list[int | None] = [None] * length
-            for disk in range(1, n + 1):
-                goal[length - disk] = disk
-            goal_ok = state == goal
-            length_ok = len(sol) == expected_len
-            if valid and goal_ok and length_ok:
-                print_pass(name)
-            else:
-                ok = False
-                expected = {"valid": True, "goal_state": goal, "length": expected_len}
-                got = {"valid": valid, "state": state, "length": len(sol)}
-                print_fail(name, expected, got)
-        except Exception as e:
-            ok = False
-            print_error(name, e)
-    return ok
+def test_solve_distinct_disks(
+    length: int, n: int, optimal_length: int
+) -> None:
+    moves = solve_distinct_disks(length, n)
+    assert moves is not None
+    state, valid = _simulate_distinct(length, n, moves)
+    assert valid, moves
+    assert state == [None] * (length - n) + list(range(n, 0, -1))
+    assert len(moves) == optimal_length
