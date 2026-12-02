@@ -11,6 +11,7 @@ Use your section's handout for exact requirements.
 | HW3 | [Informed Search](https://artificial-intelligence-class.org/homeworks/informed-search/informed-search.html) | [Handout](homework3.md) · [Starter](../homeworks/homework3/homework3.py) |
 | HW4 | [Adversarial Games](https://artificial-intelligence-class.org/homeworks/adversarial-search/adversarial-search.html) | [Handout](homework4.md) · [Starter](../homeworks/homework4/homework4.py) |
 | HW5 | [Sudoku and Games](https://artificial-intelligence-class.org/homeworks/sudoku/sudoku.html) | [Handout](homework5.md) · [Starter](../homeworks/homework5/homework5.py) |
+| Optional homework | [Logical Agents](https://artificial-intelligence-class.org/modules.html#module-7-logical-agents) | [Handout](logical_agents.md) · [Starter](../homeworks/logical_agents/) |
 | HW6 | [Markov Decision Processes](https://artificial-intelligence-class.org/homeworks/markov-decision-processes/markov-decision-processes.html) | [Handout](homework6.md) · [Starter](../homeworks/homework6/agents.py) |
 | HW7 | [Reinforcement Learning](https://artificial-intelligence-class.org/homeworks/reinforcement-learning/reinforcement-learning.html) | [Handout](homework7.md) · [Starter](../homeworks/homework7/agents.py) |
 | HW8 | [Language Models](https://artificial-intelligence-class.org/homeworks/language-models/language-models.html) | [Handout](homework8.md) · [Starter](../homeworks/homework8/homework8.py) |

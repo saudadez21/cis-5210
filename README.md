@@ -1,6 +1,7 @@
 # CIS 5210 · Artificial Intelligence
 
-Fall 2025 homework handouts and local tests for HW1-HW9.
+Fall 2025 homework handouts and local tests for HW1-HW9 and the optional
+Logical Agents homework.
 
 [Browse the assignment index](docs/README.md)
 
@@ -39,10 +40,11 @@ to pytest.
 
 ```sh
 python -m pytest tests/test_hw4.py
+python -m pytest tests/test_logical_agents.py
 ```
 
 After completing all the assignments, run `python -m pytest` to check
-HW1-HW9 together.
+HW1-HW9 and the optional Logical Agents homework together.
 
 ## Run the demos
 
