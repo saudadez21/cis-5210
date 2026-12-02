@@ -10,5 +10,6 @@ Use your section's handout for exact requirements.
 | HW2 | [Uninformed Search](https://artificial-intelligence-class.org/homeworks/uninformed-search/uninformed-search.html) | [Handout](homework2.md) · [Starter](../homeworks/homework2/homework2.py) |
 | HW3 | [Informed Search](https://artificial-intelligence-class.org/homeworks/informed-search/informed-search.html) | [Handout](homework3.md) · [Starter](../homeworks/homework3/homework3.py) |
 | HW4 | [Adversarial Games](https://artificial-intelligence-class.org/homeworks/adversarial-search/adversarial-search.html) | [Handout](homework4.md) · [Starter](../homeworks/homework4/homework4.py) |
+| HW5 | [Sudoku and Games](https://artificial-intelligence-class.org/homeworks/sudoku/sudoku.html) | [Handout](homework5.md) · [Starter](../homeworks/homework5/homework5.py) |
 
 See the [root README](../README.md) for running tests and demos.
