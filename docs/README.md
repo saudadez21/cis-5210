@@ -15,5 +15,6 @@ Use your section's handout for exact requirements.
 | HW7 | [Reinforcement Learning](https://artificial-intelligence-class.org/homeworks/reinforcement-learning/reinforcement-learning.html) | [Handout](homework7.md) · [Starter](../homeworks/homework7/agents.py) |
 | HW8 | [Language Models](https://artificial-intelligence-class.org/homeworks/language-models/language-models.html) | [Handout](homework8.md) · [Starter](../homeworks/homework8/homework8.py) |
 | HW9 | [Perceptrons](https://artificial-intelligence-class.org/homeworks/perceptrons/perceptrons.html) | [Handout](homework9.md) · [Starter](../homeworks/homework9/homework9.py) |
+| HW10 | [Large Language Models](https://artificial-intelligence-class.org/homeworks/large-LMs/large-LMs.html) | [Guide](homework10.md) · [Notebook](../homeworks/homework10/homework10_5210_template.ipynb) |
 
 See the [root README](../README.md) for running tests and demos.
