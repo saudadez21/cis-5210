@@ -8,5 +8,6 @@ Use your section's handout for exact requirements.
 | --- | --- | --- |
 | HW1 | [Python Skills](https://artificial-intelligence-class.org/homeworks/python-skills/python-skills.html) | [Handout](homework1.md) · [Starter](../homeworks/homework1/homework1.py) |
 | HW2 | [Uninformed Search](https://artificial-intelligence-class.org/homeworks/uninformed-search/uninformed-search.html) | [Handout](homework2.md) · [Starter](../homeworks/homework2/homework2.py) |
+| HW3 | [Informed Search](https://artificial-intelligence-class.org/homeworks/informed-search/informed-search.html) | [Handout](homework3.md) · [Starter](../homeworks/homework3/homework3.py) |
 
 See the [root README](../README.md) for running tests and demos.

@@ -2,7 +2,7 @@
 
 | Activity | File to complete |
 | --- | --- |
-| HW1-HW2 | `homeworks/homeworkN/homeworkN.py` |
+| HW1-HW3 | `homeworks/homeworkN/homeworkN.py` |
 
 Each assignment folder contains its starter and any bundled demos or data.
 See the [assignment index](../docs/README.md) for the handouts and the
