@@ -1,6 +1,6 @@
 # CIS 5210 · Artificial Intelligence
 
-Fall 2025 homework handouts and local tests for HW1-HW8.
+Fall 2025 homework handouts and local tests for HW1-HW9.
 
 [Browse the assignment index](docs/README.md)
 
@@ -42,7 +42,7 @@ python -m pytest tests/test_hw4.py
 ```
 
 After completing all the assignments, run `python -m pytest` to check
-HW1-HW8 together.
+HW1-HW9 together.
 
 ## Run the demos
 
@@ -55,3 +55,6 @@ from the repository root, run
 cd homeworks/homework7
 python gridworld.py book
 ```
+
+See the [HW9 handout](docs/homework9.md#2-applications-60-points) for its
+plotting commands.
